@@ -1,6 +1,6 @@
-import { Solver } from "./index.js";
+import { Solver } from './index.js';
 
-const TREE = "#";
+const TREE = '#';
 
 const solver: Solver = (matrix) => {
   let count = 0;

@@ -1,16 +1,16 @@
-import { Solver } from "./index.js";
+import { Solver } from './index.js';
 
-const WILD_CARD =  "?";
+const WILD_CARD = '?';
 
 function instuctionAmount(barcode: string) {
-  const lengths = new Set<number>();  
-  for(let i = 0; i < barcode.length; i++) {
+  const lengths = new Set<number>();
+  for (let i = 0; i < barcode.length; i++) {
     lengths.add(i + 1);
-    if(barcode[i] === WILD_CARD) {
+    if (barcode[i] === WILD_CARD) {
       continue;
     }
     for (const length of Array.from(lengths)) {
-      for(let j = i % length; j < i; j += length) {
+      for (let j = i % length; j < i; j += length) {
         if (barcode[j] !== WILD_CARD && barcode[j] !== barcode[i]) {
           lengths.delete(length);
           break;
@@ -30,11 +30,10 @@ const solver: Solver = (barcodes) => {
     count += instuctionAmount(barcode)
   }
   */
-  
-  const longBarcode = barcodes.join("");
+
+  const longBarcode = barcodes.join('');
 
   return [instuctionAmount(longBarcode)];
 };
-
 
 export default solver;

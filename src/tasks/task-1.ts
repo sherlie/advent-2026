@@ -1,4 +1,4 @@
-import { Solver } from "./index.js";
+import { Solver } from './index.js';
 
 const solver: Solver = (input) => {
   const N = 3;
